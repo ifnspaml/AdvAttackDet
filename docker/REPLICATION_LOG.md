@@ -175,7 +175,7 @@ uses class probabilities and the detector uses the argmax. We did not study this
 
 - *Focal length.* Confirmed for all 200 calibration files: line 20 is `K_02` (955 to 959 px as the mean of fx and fy), the
   camera before rectification, and the disparity maps belong to the rectified images (`P_rect_02`, 707.05 to 721.54 px).
-  The Monodepth and Monodepth2 code uses exactly these four rectified values, with the same baseline of 0.54 m. We found
+  The evaluation code of Monodepth uses exactly these four rectified values, with the same baseline of 0.54 m. We found
   no convention under which `K_02` is right. The same script is in the authors' SGDepth and IFN_Dataloader repositories.
   The ground truth is 33 to 35 % too deep. Metrics of the released model:
 
@@ -194,3 +194,8 @@ uses class probabilities and the detector uses the argmax. We did not study this
   `grad_det · grad_det`. The second projection in `attack.py` (network gradient) is the same as theirs.
 - *Mean consistency (m,d).* 0.418 here again, 0.44 in Table I. Not explained.
 - No newer repository of the authors for this paper was found.
+
+**Final test.** From a fresh clone of this branch: image built, then the default demo on the RTX 3090. Our own time limit of
+about 20 minutes stopped it after 17 of 19 cells; started again, it kept these cells and ended with `RESULT: PASS`. All 18 rates and the
+clean metrics are the same as above. The data folder was the one downloaded before. The BIM, PGD and O-PGD runs used the same scripts,
+mounted into the image. Everything ran with `--cpus=3 --memory=24g`.
