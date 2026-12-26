@@ -1,0 +1,20 @@
+--- a/attack.py
++++ b/attack.py
+@@ -360,7 +360,7 @@
+             # projection of gradient of detector on gradient of classifier
+             # then grad_d' = grad_d - (project grad_d onto grad_c)
+             grad_det_proj = grad_det - torch.bmm(
+-                (torch.bmm(grad_det.view(batch_size, 1, -1), grad_det.view(batch_size, -1, 1))) / (
++                (torch.bmm(grad_det.view(batch_size, 1, -1), grad_perf.view(batch_size, -1, 1))) / (
+                             1e-20 + torch.bmm(grad_perf.view(batch_size, 1, -1),
+                                               grad_perf.view(batch_size, -1, 1))).view(-1, 1, 1),
+                 grad_perf.view(batch_size, 1, -1)).view(grad_det.shape)
+@@ -374,7 +374,7 @@
+                                               grad_det.view(batch_size, -1, 1))).view(-1, 1, 1),
+                 grad_det.view(batch_size, 1, -1)).view(grad_perf.shape)
+ 
+-            grad = grad_perf_proj * (1 - int(has_attack_succeeded)) + grad_det_proj * int(has_attack_succeeded)
++            grad = grad_perf_proj * (1 - int(has_attack_succeeded)) - grad_det_proj * int(has_attack_succeeded)
+ 
+             adv_image = image + alpha * torch.sign(grad)
+             eta = torch.clamp(adv_image - ori_image, min=-self.eps, max=self.eps)
